@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글 목록 (2/2) · t3b05-gy-club-cmp</title>
+  <meta name="description" content="t3b05-gy-club-cmp에 올라온 글 목록입니다.">
+  <link rel="canonical" href="https://gayang-club-choice.node-link.shop/posts-2.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+ :root {
+ --bg-primary: #0f0c1b;
+ --bg-secondary: #1d1836;
+ --accent: #a855f7;
+ --accent-hover: #c084fc;
+ --text-main: #f3e8ff;
+ --text-sub: #d8b4fe;
+ --border-color: rgba(168, 85, 247, 0.25);
+ --font-family: 'Noto Sans KR', sans-serif;
+ }
+ 
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+ body {
+ background-color: var(--bg-primary);
+ color: var(--text-main);
+ font-family: var(--font-family);
+ line-height: 1.7;
+ }
+ 
+ .container {
+ max-width: 1100px;
+ margin: 0 auto;
+ padding: 0 20px;
+ }
+ 
+ /* Header */
+ header {
+ background: rgba(15, 12, 27, 0.9);
+ backdrop-filter: blur(10px);
+ border-bottom: 1px solid var(--border-color);
+ position: sticky;
+ top: 0;
+ z-index: 100;
+ }
+ 
+ header .header-inner {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 16px 0;
+ }
+ 
+ .logo {
+ font-size: 1.4rem;
+ font-weight: 800;
+ color: #fff;
+ text-decoration: none;
+ letter-spacing: -0.03em;
+ }
+ .logo span { color: var(--accent); }
+ 
+ nav { display: flex; gap: 24px; }
+ nav a {
+ color: var(--text-sub);
+ text-decoration: none;
+ font-size: 0.95rem;
+ font-weight: 500;
+ transition: color 0.3s;
+ }
+ nav a:hover { color: var(--accent); }
+ 
+ /* Hero */
+ .hero-sec {
+ padding: 100px 0 80px 0;
+ text-align: center;
+ background: radial-gradient(circle at center, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+ border-bottom: 1px solid var(--border-color);
+ }
+ 
+ .hero-sec h1 {
+ font-size: 2.6rem;
+ font-weight: 900;
+ letter-spacing: -0.04em;
+ margin-bottom: 16px;
+ color: #fff;
+ }
+ .hero-sec p {
+ font-size: 1.1rem;
+ color: var(--text-sub);
+ max-width: 700px;
+ margin: 0 auto 28px auto;
+ }
+ 
+ .phone-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 10px;
+ padding: 14px 32px;
+ background: linear-gradient(135deg, var(--accent), #7e22ce);
+ color: #fff;
+ font-weight: 800;
+ font-size: 1.15rem;
+ border-radius: 4px;
+ text-decoration: none;
+ box-shadow: 0 4px 20px rgba(168, 85, 247, 0.3);
+ transition: all 0.3s;
+ }
+ 
+ .phone-btn:hover {
+ transform: translateY(-2px);
+ box-shadow: 0 6px 24px rgba(168, 85, 247, 0.4);
+ }
+ 
+ /* Content */
+ .content-grid {
+ display: grid;
+ grid-template-columns: 2fr 1fr;
+ gap: 40px;
+ padding: 60px 0;
+ }
+ 
+ .main-text {
+ font-size: 1.05rem;
+ color: #f3e8ff;
+ }
+ 
+ .main-text h2 {
+ font-size: 1.75rem;
+ color: #fff;
+ margin-top: 40px;
+ margin-bottom: 20px;
+ border-left: 3px solid var(--accent);
+ padding-left: 12px;
+ }
+ 
+ .main-text p {
+ margin-bottom: 20px;
+ }
+ 
+ .pricing-table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 24px 0;
+ background: var(--bg-secondary);
+ border-radius: 4px;
+ overflow: hidden;
+ border: 1px solid var(--border-color);
+ }
+ 
+ .pricing-table th, .pricing-table td {
+ padding: 14px 16px;
+ text-align: left;
+ border-bottom: 1px solid rgba(255,255,255,0.05);
+ }
+ 
+ .pricing-table th {
+ background: rgba(168, 85, 247, 0.15);
+ color: var(--accent);
+ font-weight: 700;
+ }
+ 
+ /* Sidebar */
+ .sidebar {
+ display: flex;
+ flex-direction: column;
+ gap: 30px;
+ }
+ 
+ .widget {
+ background: var(--bg-secondary);
+ border: 1px solid var(--border-color);
+ border-radius: 8px;
+ padding: 24px;
+ }
+ 
+ .widget-title {
+ font-size: 1.2rem;
+ color: #fff;
+ margin-bottom: 16px;
+ font-weight: 700;
+ border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+ padding-bottom: 8px;
+ }
+ 
+ /* Reviews */
+ .review-card {
+ background: rgba(255,255,255,0.02);
+ border: 1px solid rgba(255,255,255,0.05);
+ border-radius: 4px;
+ padding: 16px;
+ margin-bottom: 16px;
+ }
+ 
+ .review-header {
+ display: flex;
+ justify-content: space-between;
+ margin-bottom: 8px;
+ }
+ 
+ .reviewer-name { font-weight: 700; font-size: 0.9rem; }
+ .review-stars { color: var(--accent); }
+ .review-content { font-size: 0.88rem; color: var(--text-sub); }
+ 
+ /* Footer */
+ footer {
+ background: #090611;
+ border-top: 1px solid var(--border-color);
+ padding: 48px 0;
+ color: var(--text-sub);
+ font-size: 0.9rem;
+ }
+ 
+ footer .footer-inner {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 20px;
+ }
+ 
+ @media (max-width: 768px) {
+ .content-grid { grid-template-columns: 1fr; }
+ .hero-sec h1 { font-size: 2rem; }
+ nav { display: none; }
+ }
+ </style>
+  <meta property="og:title" content="글 목록 (2/2) · t3b05-gy-club-cmp">
+  <meta property="og:description" content="t3b05-gy-club-cmp에 올라온 글 목록입니다.">
+  <meta property="og:url" content="https://gayang-club-choice.node-link.shop/posts-2.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <div class="container">
+    <header>
+ <div class="container header-inner">
+ <a href="/" class="logo">GAYANG<span>CLUB</span></a>
+ <nav>
+ <a href="/">홈</a>
+ <a href="about.html">소개</a>
+ </nav>
+ </div>
+ </header>
+    <main>
+      <h1>글 목록</h1>
+      <p>전체 40개 · 2/2 페이지</p>
+      <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0387.html">가양 클럽 비교 결과를 활용한 마포 셔츠룸 예약 시 눈탱이 피하는 법과 소비자 보호 저널</a>
+        <p class="post-item__summary">합리적인 소비를 위해서는 정당한 서비스 제공과 투명한 가격 산정이 필수적입니다. 가양 클럽 비교를 수행할 때는 가격 항목뿐만 아니라 부가 서비스의 구성까지 면밀히 검토해야 합니다. 이 과정에서 마포</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0386.html">가양 클럽 비교 공덕 가라오케 추천정보 활용하여 최적의 시간대 찾기</a>
+        <p class="post-item__summary">많은 분이 특정 지역의 분위기를 비교하지 않고도 원하는 서비스를 충분히 누릴 수 있다고 생각합니다. 하지만 가양 클럽 비교 정보를 가볍게 여기고 접근했다가 예상과 다른 분위기에 당황하는 사례가 종종</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0387.html">가양 클럽 비교 상수 마사지 추천정보와 동행 인원 구성별 맞춤 전략</a>
+        <p class="post-item__summary">쾌적한 환경, 전문적인 서비스, 그리고 편리한 접근성은 좋은 업소를 결정짓는 필수 조건입니다. 단순히 가양 클럽 비교 과정을 거치는 것을 넘어 각기 다른 업종에서 요구하는 고유의 서비스 수준을 파악</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0388.html">가양 클럽 비교 망원 노래방 추천정보 확인 전 필수 체크리스트 항목</a>
+        <p class="post-item__summary">여러분은 평소 장소를 선택할 때 어떤 기준을 가지고 계신가요? 단순히 가양 클럽 비교 데이터를 훑어보는 것으로는 충분하지 않다는 사실을 이미 알고 계실 것입니다. 스스로 질문을 던지며 나만의 명확한</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0389.html">가양 클럽 비교 분석을 통한 홍대 노래방 추천정보 탐색법</a>
+        <p class="post-item__summary">가양 클럽 비교 데이터를 분석하다 보면 자연스레 인근 지역의 엔터테인먼트 시설로 관심이 확장됩니다. 홍대 지역은 다양한 노래방이 밀집해 있어 어떤 곳을 선택해야 할지 고민이 깊어지는 장소입니다. 무</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0390.html">가양 클럽 비교 기준에서 본 공덕 셔츠룸 추천정보 선택 가이드</a>
+        <p class="post-item__summary">가양 클럽 비교 전략을 고민하는 분들은 종종 인근 지역의 다양한 유흥 문화에도 관심을 갖게 됩니다. 특히 공덕 지역의 셔츠룸은 독특한 운영 방식으로 인해 많은 이들이 궁금해하는 분야 중 하나입니다.</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0391.html">가양 클럽 비교 경험자가 말하는 연남 유흥 추천정보 예약의 실패 방지</a>
+        <p class="post-item__summary">가양 클럽 비교 과정에서 얻은 인사이트는 다른 지역의 유흥 업소를 방문할 때도 큰 도움이 됩니다. 연남 지역에서 즐거운 시간을 보내기 위해 많은 사람이 도전하지만, 의외로 예약 단계에서 발생하는 실</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0392.html">가양 클럽 비교 체크리스트로 마곡 가라오케 추천정보 현명하게 확인하기</a>
+        <p class="post-item__summary">가양 클럽 비교를 통해 터득한 데이터 활용 능력은 마곡 지역의 가라오케를 선택할 때도 매우 유용합니다. 접근성과 시설 상태를 한눈에 파악하기 위해서는 정해진 항목들을 하나씩 검토하는 체크리스트 방식</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0393.html">가양 클럽 비교 분석을 통한 마곡 유흥 추천정보 확인하기</a>
+        <p class="post-item__summary">주말 저녁 마곡지구의 중심가에서 목적지 없이 배회하다 보면 어디로 들어갈지 막막한 순간이 찾아오곤 합니다. 가양 클럽 비교 자료를 미리 찾아보지 않고 무작정 이동했다가는 분위기나 시스템이 기대와 다</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0394.html">가양 클럽 비교로 알아보는 합정 노래방 추천정보와 이용법</a>
+        <p class="post-item__summary">흔히 노래방은 단순히 노래를 부르는 공간이라고만 생각하여 아무 때나 찾아가도 무방하다고 오해하는 경우가 많습니다. 하지만 가양 클럽 비교 분석에서 강조하듯 매장의 회전율과 인력 배치 상황은 방문 시</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0395.html">연남 클럽 방문을 위한 가양 클럽 비교 기반의 준비 가이드</a>
+        <p class="post-item__summary">즐거운 클럽 활동을 충족하기 위해서는 인원 구성에 따른 최적화된 장소 선정이 우선되어야 합니다. 가양 클럽 비교 데이터를 통해 배운 경험을 바탕으로 연남 지역의 매장을 고려할 때도 인원 규모와 취향</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0396.html">합정 셔츠룸 추천정보와 가양 클럽 비교를 통한 선택 기준</a>
+        <p class="post-item__summary">여러분은 평소 유흥업소를 선택할 때 어떤 명확한 기준을 가지고 접근하고 계신가요? 가양 클럽 비교 사례에서 볼 수 있듯이, 막연한 기대감만으로 방문하기보다는 업체별 시스템의 차이를 인지하는 것이 중</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/juice-1.html">가양 클럽 비교 및 선택 가이드</a>
+        <p class="post-item__summary">가양 지역의 클럽을 비교할 때는 다양한 요소들을 종합적으로 고려해야 합니다. 방문 목적이나 선호하는 분위기에 따라 적합한 업소를 선택하는 것이 중요하며, 단순히 이름이나 외관만으로 판단하기보다는 실</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/juice-2.html">가양 클럽 비교 정보</a>
+        <p class="post-item__summary">가양 지역의 클럽을 선택할 때는 다양한 요소를 종합적으로 고려해야 합니다. 장소의 접근성, 공간의 분위기, 그리고 이용 가능한 서비스의 범위 등이 주요 판단 기준이 될 수 있습니다. 너무 빠른 결정</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/normal-1.html">가양 클럽 선택 정보</a>
+        <p class="post-item__summary">가양 지역에는 다양한 주제의 클럽이 위치해 있으며, 이용 목적에 따라 적합한 곳을 선택하는 것이 중요합니다. 각 업종은 고유한 분위기와 서비스를 제공하므로, 자신의 성향과 필요에 맞는 공간인지 미리</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/normal-2.html">가양 클럽 이용 시 필수 확인 사항 안내</a>
+        <p class="post-item__summary">가양 지역에서 클럽을 이용하려는 분들은 사전에 몇 가지 기본 사항을 확인하시는 것이 안전합니다. 첫 번째로 중요하게 고려해야 할 점은 정식 영업 허가 여부를 확인하는 것입니다. 합법적으로 운영되는 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/normal-3.html">가양 클럽 비교</a>
+        <p class="post-item__summary">가양 지역 클럽을 비교하려는 경우, 각 업소가 보유한 시설과 운영 방식의 차이를 살펴보는 것이 우선됩니다. 업종에 따라 분위기나 서비스 방향이 달라질 수 있으므로, 단순한 가격 비교보다는 자신이 원</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/qa-001-1hq1haa.html">가양 클럽 비교 처음 알아볼 때 실제로 많이 묻는 질문 5가지</a>
+        <p class="post-item__summary">가양 지역에서 클럽을 처음 알아보는 분들이 가장 자주 묻는 질문 중 하나는 바로 업장별 분위기 파악 방법입니다. 각 클럽마다 주 연령대나 음악 장르, 전체적인 인테리어 스타일이 다르기 때문에 방문 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/review-001.html">&amp;quot;이거 완전 사기 아냐?&amp;quot; 테라포밍 마스 비너스 확장, 2인플 밸런스 붕괴 썰 풀자</a>
+        <p class="post-item__summary">아따, 형님들! 저번에 테라포밍 마스 비너스 확장 얘길 좀 했었는데, 이게 생각보다 말이 많더라고요? 특히 2인 플레이할 때 이거 완전 사기 아냐? 하는 말들이 많길래, 저도 좀 파고들어 봤습니다.</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/review-002.html">가양 클럽 비교 리뷰</a>
+        <p class="post-item__summary">가양 클럽 비교를 하려면, 먼저 각 클럽의 장단점을 잘 파악해야 한다. 나도 30대 후반에 접어들면서, 클럽 문화에 대한 관심이 많아졌다. 그래서 최근 몇 개월 동안 가양 지역의 여러 클럽을 직접 </p>
+      </li>
+      </ul>
+    <nav class="pager">
+      <a class="pager__link" href="posts.html">1</a>
+      <span class="pager__current">2</span>
+    </nav>
+    </main>
+  </div>
+</body>
+</html>
